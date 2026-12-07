@@ -85,12 +85,42 @@ kart, chat, ekte varsler (SMS/push). Ikke foreslå disse med mindre jeg ber om d
 
 ## Kjerneregelen: hvem får turen?
 
-1. Elevens faste sjåfør, hvis tilgjengelig.
-2. Ellers: en sjåfør som har huket av for elevens gruppe.
-3. Aldri en sjåfør som ikke har huket av.
+Det finnes to typer krav, og de holdes adskilt i modellen:
+- **Elevgrupper** (`Elevgruppe`): hva sjåføren har valgt å ta, f.eks. særskilte behov.
+  Et valg sjåføren gjør.
+- **Kjøretøykrav** (`Kjoretoykrav`): fysiske egenskaper ved bilen, f.eks. rullestolplass.
+  Har ingenting med sjåførens vilje å gjøre.
 
-Hvis ingen sjåfør passer, skal systemet si det tydelig, ikke tildele en tilfeldig sjåfør.
+En sjåfør **oppfyller kravene** når hen har krysset av for **alle** elevens grupper **og**
+bilen har **alle** elevens kjøretøykrav. Hvert krav er absolutt; det holder ikke med ett.
+
+1. Elevens faste sjåfør, hvis tilgjengelig og hen oppfyller kravene.
+2. Ellers: en annen tilgjengelig sjåfør som oppfyller kravene.
+3. Aldri en sjåfør som ikke oppfyller kravene.
+
+Hvis ingen sjåfør passer, settes turen til `INGEN_PASSENDE_SJAFOR`. Systemet skal aldri
+tildele en tilfeldig sjåfør. Når sjåføren på en tur byttes, lages en `Endring`.
 Planleggerens regelsjekk bruker samme regel for å gi advarsel ved manuell tildeling.
+
+Viktige testtilfeller (blant annet): fast sjåfør tilgjengelig → får turen; fast sjåfør syk →
+annen sjåfør som oppfyller kravene; sjåfør med riktig gruppe men uten rullestolplass → får
+ikke turen når eleven trenger det; ingen passer → `INGEN_PASSENDE_SJAFOR`.
+
+## Status og neste steg
+
+Dette er mitt første egne prosjekt utenfor skolen. Forklar gjerne kort hvorfor vi gjør
+ting, ikke bare hva.
+
+- [x] Idé, omfang og datamodell (`Domene.kt`)
+- [x] Prosjektoppsett (backend og frontend). Begge bygger. Backend krever Java 21
+      (Gradle 8.14 og Kotlin 1.9 støtter ikke nyere).
+- [ ] Fiktive testdata ved oppstart (2–3 elever, 4–5 sjåfører)
+- [ ] Kjerneregelen med tester (jeg skriver den selv; du går gjennom)
+- [ ] API-endepunkter for de fire rollene og demoknappen
+- [ ] De fire skjermene i React
+- [ ] Legge ut på nett og skrive README
+
+Repoet er privat til prosjektet er ferdig.
 
 ## Arbeidsform (viktig)
 
